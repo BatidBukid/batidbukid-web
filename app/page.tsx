@@ -4,6 +4,7 @@ import CommunityIntroduction from "./components/CommunityIntroduction";
 import WhatWeDo from "./components/WhatWeDo";
 import Participants from "./components/Participants";
 import HowItWorks from "./components/HowItWorks";
+import Knowledge from "./components/Knowledge";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <WhatWeDo />
         <Participants />
         <HowItWorks />
+        <Knowledge />
       </main>
     </>
   );
