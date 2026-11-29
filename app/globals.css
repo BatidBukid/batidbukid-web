@@ -430,6 +430,46 @@ a {
   line-height: 1.65;
 }
 
+.participants-section {
+  padding-top: 42px;
+  padding-bottom: 104px;
+}
+
+.participants-section h2 {
+  max-width: 820px;
+}
+
+.participant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.participant-card {
+  min-height: 116px;
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-items: start;
+  gap: 14px;
+  border: 1px solid #dfe7e2;
+  border-radius: 6px;
+  padding: 22px 22px;
+}
+
+.participant-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.participant-icon .line-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.participant-card h3 {
+  margin: 5px 0 12px;
+}
+
 
 @media (max-width: 960px) {
   .section-container,
@@ -582,6 +622,10 @@ a {
   .feature-card {
     min-height: 220px;
   }
+
+  .participants-section {
+    padding-top: 20px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -601,5 +645,9 @@ a {
   .feature-grid,
   .knowledge-grid {
     grid-template-columns: 1fr;
+  }
+
+  .participant-card {
+    grid-template-columns: 46px 1fr;
   }
 }

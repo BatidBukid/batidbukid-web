@@ -2,6 +2,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import CommunityIntroduction from "./components/CommunityIntroduction";
 import WhatWeDo from "./components/WhatWeDo";
+import Participants from "./components/Participants";
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
         <Hero />
         <CommunityIntroduction />
         <WhatWeDo />
+        <Participants />
       </main>
     </>
   );
