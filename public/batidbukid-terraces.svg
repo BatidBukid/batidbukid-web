@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 760" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#214F3C"/>
+      <stop offset=".48" stop-color="#4F8950"/>
+      <stop offset="1" stop-color="#A9C96F"/>
+    </linearGradient>
+    <linearGradient id="far-hills" x1="800" y1="205" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#759D5C"/>
+      <stop offset="1" stop-color="#3D7545"/>
+    </linearGradient>
+    <linearGradient id="mid-field" x1="900" y1="390" x2="900" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#438247"/>
+      <stop offset=".62" stop-color="#286B3D"/>
+      <stop offset="1" stop-color="#174E39"/>
+    </linearGradient>
+    <linearGradient id="lime-field" x1="420" y1="535" x2="1080" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9E76C"/>
+      <stop offset=".55" stop-color="#8FC844"/>
+      <stop offset="1" stop-color="#4E963D"/>
+    </linearGradient>
+    <radialGradient id="horizon-glow" cx="0" cy="0" r="1" gradientTransform="matrix(-420 255 -330 -543 1455 132)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8E6A1" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#C8D982" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0h1800v760H0z"/>
+  <path fill="url(#horizon-glow)" d="M0 0h1800v500H0z"/>
+
+  <path fill="#698F5A" d="M0 271c133-68 259-84 377-47 117 37 181 82 297 56 113-25 176-102 300-112 119-10 184 58 304 49 116-9 183-76 304-89 84-9 158 4 218 31v240H0V271Z"/>
+  <path fill="url(#far-hills)" d="M0 327c136-54 267-66 385-35 115 30 180 65 295 41 117-24 180-81 300-84 121-3 190 44 309 37 123-7 187-51 306-59 83-6 148 2 205 20v256H0V327Z"/>
+  <path fill="#356C44" d="M0 390c147-47 283-45 403-14 112 29 177 49 289 27 119-24 183-58 301-53 121 4 194 36 311 28 122-8 193-36 309-43 79-4 141 1 187 15v250H0V390Z"/>
+
+  <path fill="url(#mid-field)" d="M0 445c150-35 289-31 411-1 116 29 181 43 290 23 119-22 187-48 303-39 121 9 192 34 312 25 123-9 197-31 313-31 72 0 130 7 171 18v320H0V445Z"/>
+  <path fill="#2D7541" d="M0 501c164-42 304-26 430 6 111 28 178 36 284 15 120-24 193-37 310-23 120 14 196 31 313 20 122-11 195-23 311-20 66 2 120 9 152 18v243H0V501Z"/>
+  <path fill="#438F40" d="M0 562c164-39 307-15 432 19 111 30 178 30 285 8 118-24 192-28 310-11 119 18 197 24 316 10 119-14 194-18 310-11 63 4 112 12 147 22v162H0V562Z"/>
+  <path fill="url(#lime-field)" d="M0 632c171-44 315-12 441 24 108 31 180 25 285 2 117-26 194-23 310-3 118 21 198 18 317 0 116-18 194-17 310-7 61 5 106 14 137 24v88H0V632Z"/>
+
+  <path fill="#1C5839" fill-opacity=".72" d="M0 717c189-39 344-7 480 24 106 24 179 16 283-9 112-27 192-18 309 5 120 24 201 15 319-7 111-21 189-17 294-4 51 6 88 13 115 21v13H0v-43Z"/>
+</svg>
