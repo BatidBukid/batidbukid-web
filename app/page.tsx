@@ -1,11 +1,25 @@
-import Image from "next/image";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import CommunityIntroduction from "./components/CommunityIntroduction";
+import WhatWeDo from "./components/WhatWeDo";
+import Participants from "./components/Participants";
+import HowItWorks from "./components/HowItWorks";
+import Knowledge from "./components/Knowledge";
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <h1>BatidBukid</h1>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <CommunityIntroduction />
+        <WhatWeDo />
+        <Participants />
+        <HowItWorks />
+        <Knowledge />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
