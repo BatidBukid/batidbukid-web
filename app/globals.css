@@ -470,6 +470,80 @@ a {
   margin: 5px 0 12px;
 }
 
+.how-section {
+  background: #99d44f;
+  padding: 76px 0;
+  color: var(--dark-green);
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.how-section .eyebrow {
+  color: #557f33;
+}
+
+.how-section h2 {
+  color: #22634a;
+  font-size: clamp(44px, 5vw, 66px);
+}
+
+.how-section h2 span {
+  display: block;
+  color: #4a6633;
+}
+
+.accordion {
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(55, 91, 32, 0.12);
+}
+
+.accordion-item {
+  border-bottom: 1px solid #edf1ed;
+}
+
+.accordion-item:last-child {
+  border-bottom: 0;
+}
+
+.accordion-item button {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  background: #fff;
+  color: #47635b;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.accordion-item.open button {
+  color: #234d40;
+}
+
+.accordion-icon {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.accordion-item p {
+  margin: -2px 22px 18px;
+  color: #758680;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
 
 @media (max-width: 960px) {
   .section-container,
@@ -500,6 +574,10 @@ a {
   .feature-grid,
   .knowledge-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .how-grid {
+    gap: 36px;
   }
 }
 
@@ -626,6 +704,14 @@ a {
   .participants-section {
     padding-top: 20px;
   }
+
+  .how-section {
+    padding: 64px 0;
+  }
+
+  .how-grid {
+    gap: 38px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -649,5 +735,9 @@ a {
 
   .participant-card {
     grid-template-columns: 46px 1fr;
+  }
+
+  .accordion-item button {
+    min-height: 56px;
   }
 }
