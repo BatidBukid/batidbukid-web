@@ -5,6 +5,7 @@ import WhatWeDo from "./components/WhatWeDo";
 import Participants from "./components/Participants";
 import HowItWorks from "./components/HowItWorks";
 import Knowledge from "./components/Knowledge";
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <HowItWorks />
         <Knowledge />
       </main>
+      <Footer />
     </>
   );
 }

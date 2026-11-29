@@ -580,6 +580,105 @@ a {
   height: 25px;
 }
 
+.footer {
+  background: #153b35;
+  color: #dce8e3;
+  padding: 54px 0 18px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 0.65fr 0.95fr;
+  gap: 70px;
+  padding-bottom: 36px;
+}
+
+.footer-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-brand-lockup img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.footer-brand-lockup > span {
+  color: #fff;
+  font-family: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.footer-brand-lockup > span span {
+  color: #8dcf52;
+}
+
+.footer-brand p {
+  max-width: 330px;
+  margin: 16px 0;
+  color: #aabbb5;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-links a {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #739087;
+  border-radius: 50%;
+  color: #dce8e3;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.footer-links h3 {
+  margin: 4px 0 8px;
+  color: #a9d975;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.footer-links a {
+  color: #b6c7c1;
+  font-size: 11px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding-top: 16px;
+  color: #91a79f;
+  font-size: 9px;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-bottom div {
+  display: flex;
+  gap: 18px;
+}
+
 @media (max-width: 960px) {
   .section-container,
   .header-inner {
@@ -617,6 +716,11 @@ a {
 
   .how-grid {
     gap: 36px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.5fr 0.7fr 1fr;
+    gap: 30px;
   }
 }
 
@@ -759,6 +863,14 @@ a {
   .knowledge-card:last-child {
     grid-column: 1 / -1;
   }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 480px) {
@@ -790,5 +902,19 @@ a {
 
   .accordion-item button {
     min-height: 56px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
   }
 }
