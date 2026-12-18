@@ -1,20 +1,28 @@
+"use client";
+
+import Link from "next/link";
+import { useLanguage } from "./LanguageProvider";
+
 export default function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
       <div className="hero-overlay" />
       <div className="section-container hero-content">
         <h1 id="hero-title">
-          <span className="hero-line">Connecting Farmers.</span>
-          <span className="hero-line">Growing Opportunities.</span>
+          <span className="hero-line">{t.hero.line1}</span>
+          <span className="hero-line">{t.hero.line2}</span>
         </h1>
-        <p>
-          From the hands that grow our food to the markets that bring it to people,
-          BatidBukid helps farmers, suppliers, and buyers create meaningful connections.
-        </p>
-        <p>We&apos;re building more accessible opportunities for the agricultural community.</p>
+        <p>{t.hero.p1}</p>
+        <p>{t.hero.p2}</p>
         <div className="hero-actions">
-          <a className="button button-white" href="#support">Support Our Initiative</a>
-          <a className="button button-lime" href="#community">Discover BatidBukid</a>
+          <Link className="button button-lime" href="/#community">
+            {t.hero.ctaPrimary}
+          </Link>
+          <Link className="button button-white" href="/sulong-tech">
+            {t.hero.ctaSecondary}
+          </Link>
         </div>
       </div>
     </section>
