@@ -2936,6 +2936,63 @@ section[id] {
     width: 100%;
   }
 
+  .dn-hero {
+    padding: 58px 0 64px;
+  }
+
+  .dn-preview-section {
+    padding: 56px 0 60px;
+  }
+
+  .dn-section-heading {
+    font-size: clamp(28px, 7.6vw, 40px);
+    text-wrap: balance;
+  }
+
+  .dn-section-lead {
+    margin-bottom: 28px;
+    font-size: 14px;
+  }
+
+  .dn-card-grid {
+    gap: 12px;
+  }
+
+  .dn-card {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: start;
+    text-align: left;
+    column-gap: 15px;
+    row-gap: 4px;
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .dn-icon-circle {
+    grid-row: 1 / span 2;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+  }
+
+  .dn-icon-circle svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dn-card h3 {
+    font-size: 16px;
+    margin: 0;
+    align-self: end;
+  }
+
+  .dn-card p {
+    font-size: 13.5px;
+    line-height: 1.58;
+    align-self: start;
+  }
+
   .dn-actions {
     flex-direction: column;
     align-items: stretch;
@@ -2944,6 +3001,8 @@ section[id] {
   .dn-primary-btn,
   .dn-secondary-btn {
     width: 100%;
+    height: 48px;
+    font-size: 14px;
   }
 }
 
@@ -3172,6 +3231,7 @@ section[id] {
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 500;
+  overflow-wrap: anywhere;
   transition: color 140ms ease;
 }
 
@@ -3185,16 +3245,32 @@ section[id] {
     padding: 52px 0 60px;
   }
 
+  .dn-faq-heading {
+    margin-bottom: 22px;
+    font-size: clamp(32px, 8.6vw, 44px);
+  }
+
+  .dn-faq-card {
+    border-radius: 14px;
+  }
+
   .dn-faq-trigger {
-    padding: 16px 20px;
+    min-height: 58px;
+    padding: 15px 18px;
     font-size: 14.5px;
+    gap: 14px;
   }
 
   .dn-faq-answer-wrap {
-    padding: 0 20px 20px;
+    padding: 0 18px;
+  }
+
+  .dn-faq-item.open .dn-faq-answer-wrap {
+    padding-bottom: 18px;
   }
 
   .dn-faq-answer {
+    padding-top: 14px;
     font-size: 14px;
   }
 }
@@ -3396,8 +3472,28 @@ section[id] {
 
 @media (max-width: 640px) {
   .dn-coming-hero {
-    min-height: 440px;
-    padding: 72px 0 80px;
+    min-height: 420px;
+    min-height: clamp(420px, 68svh, 520px);
+    padding: 68px 0 74px;
+  }
+
+  .dn-coming-overlay {
+    background: rgba(4, 48, 30, 0.46);
+  }
+
+  .dn-coming-title {
+    font-size: clamp(40px, 12vw, 68px);
+    line-height: 1;
+  }
+
+  .dn-coming-divider {
+    margin: 22px 0 18px;
+  }
+
+  .dn-coming-subtitle {
+    font-size: 14.5px;
+    margin-bottom: 28px;
+    padding-inline: 4px;
   }
 
   .dn-coming-actions {
@@ -3408,7 +3504,9 @@ section[id] {
   .dn-coming-btn-lime,
   .dn-coming-btn-ghost {
     width: 100%;
-    max-width: 280px;
+    max-width: 320px;
+    height: 48px;
+    font-size: 14px;
   }
 }
 
@@ -3634,18 +3732,32 @@ html.motion-ready [data-reveal][data-revealed="true"] {
   gap: 12px;
 }
 
-/* Mobile faq padding fix */
-@media (max-width: 640px) {
-  .dn-faq-answer-wrap {
-    padding: 0 20px;
+/* Mobile motion & status page polish */
+@media (max-width: 760px) {
+  html.motion-ready [data-reveal="left"],
+  html.motion-ready [data-reveal="right"] {
+    transform: translate3d(0, 18px, 0);
+  }
+}
+
+@media (max-width: 480px) {
+  .status-page {
+    padding: 56px 16px;
   }
 
-  .dn-faq-item.open .dn-faq-answer-wrap {
-    padding-bottom: 20px;
+  .status-card {
+    padding: 32px 20px;
   }
 
-  .accordion-item p {
-    padding: 0 20px 18px 24px;
+  .status-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .status-actions .dn-primary-btn,
+  .status-actions .dn-secondary-btn {
+    width: 100%;
+    height: 48px;
   }
 }
 
