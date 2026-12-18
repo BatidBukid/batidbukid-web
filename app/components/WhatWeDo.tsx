@@ -2,6 +2,7 @@
 
 import Icon from "./Icon";
 import { useLanguage } from "./LanguageProvider";
+import { Reveal, SpotlightCard } from "./MotionPrimitives";
 
 export default function WhatWeDo() {
   const { t } = useLanguage();
@@ -9,20 +10,29 @@ export default function WhatWeDo() {
   return (
     <section id="what-we-do" className="content-section what-section" aria-labelledby="what-heading">
       <div className="section-container">
-        <p className="eyebrow">{t.whatWeDo.eyebrow}</p>
-        <h2 id="what-heading">
+        <Reveal as="p" variant="up" className="eyebrow">
+          {t.whatWeDo.eyebrow}
+        </Reveal>
+        <Reveal as="h2" variant="mask" delay={70} id="what-heading">
           {t.whatWeDo.headingLead} <span>{t.whatWeDo.headingAccent}</span>
-        </h2>
-        <p className="section-lead">{t.whatWeDo.lead}</p>
+        </Reveal>
+        <Reveal as="p" variant="up" delay={130} className="section-lead">
+          {t.whatWeDo.lead}
+        </Reveal>
         <div className="feature-grid">
-          {t.whatWeDo.features.map((feature) => (
-            <article className="feature-card" key={feature.icon}>
+          {t.whatWeDo.features.map((feature, index) => (
+            <SpotlightCard
+              className="feature-card"
+              key={feature.icon}
+              reveal="up"
+              delay={100 + index * 85}
+            >
               <div className="feature-icon">
                 <Icon name={feature.icon} />
               </div>
               <h3>{feature.title}</h3>
               <p>{feature.text}</p>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
       </div>

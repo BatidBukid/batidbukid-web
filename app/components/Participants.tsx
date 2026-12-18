@@ -2,6 +2,7 @@
 
 import Icon from "./Icon";
 import { useLanguage } from "./LanguageProvider";
+import { Reveal, SpotlightCard } from "./MotionPrimitives";
 
 export default function Participants() {
   const { t } = useLanguage();
@@ -13,14 +14,23 @@ export default function Participants() {
       aria-labelledby="participants-heading"
     >
       <div className="section-container">
-        <p className="eyebrow">{t.participants.eyebrow}</p>
-        <h2 id="participants-heading">
+        <Reveal as="p" variant="up" className="eyebrow">
+          {t.participants.eyebrow}
+        </Reveal>
+        <Reveal as="h2" variant="mask" delay={70} id="participants-heading">
           {t.participants.headingLead} <span>{t.participants.headingAccent}</span>
-        </h2>
-        <p className="section-lead">{t.participants.lead}</p>
+        </Reveal>
+        <Reveal as="p" variant="up" delay={130} className="section-lead">
+          {t.participants.lead}
+        </Reveal>
         <div className="participant-grid">
-          {t.participants.items.map((participant) => (
-            <article className="participant-card" key={participant.icon}>
+          {t.participants.items.map((participant, index) => (
+            <SpotlightCard
+              className="participant-card"
+              key={participant.icon}
+              reveal={index % 2 === 0 ? "left" : "right"}
+              delay={90 + index * 85}
+            >
               <div className="participant-icon">
                 <Icon name={participant.icon} />
               </div>
@@ -28,7 +38,7 @@ export default function Participants() {
                 <h3>{participant.title}</h3>
                 <p>{participant.text}</p>
               </div>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
       </div>

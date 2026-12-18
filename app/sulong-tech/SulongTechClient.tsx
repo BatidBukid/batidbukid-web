@@ -14,6 +14,7 @@ import {
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useLanguage } from "../components/LanguageProvider";
+import { Reveal, SpotlightCard } from "../components/MotionPrimitives";
 
 const sulongLetters = [
   { letter: "S", word: "SMART" },
@@ -109,7 +110,7 @@ export default function SulongTechClient() {
           </div>
           <div className="st-hero-fade" />
           <div className="section-container">
-            <div className="st-hero-content">
+            <Reveal variant="up" className="st-hero-content">
               <p className="st-eyebrow">{s.heroEyebrow}</p>
               <h1 id="sulong-hero-title" className="st-heading st-hero-title">
                 <span>{s.heroLine1}</span>
@@ -119,24 +120,26 @@ export default function SulongTechClient() {
               <Link className="st-primary-btn" href="/donate">
                 {s.heroCta}
               </Link>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* 2. What is SULONG */}
         <section className="st-acronym-section" aria-labelledby="what-is-sulong-title">
           <div className="section-container st-acronym-inner">
-            <p className="st-eyebrow">{s.acronymEyebrow}</p>
-            <h2 id="what-is-sulong-title" className="st-heading st-acronym-heading">
+            <Reveal as="p" variant="up" className="st-eyebrow">
+              {s.acronymEyebrow}
+            </Reveal>
+            <Reveal as="h2" variant="mask" delay={60} id="what-is-sulong-title" className="st-heading st-acronym-heading">
               {s.acronymHeading}
-            </h2>
+            </Reveal>
 
             <div className="st-acronym-row">
-              {sulongLetters.map(({ letter, word }) => (
-                <div key={word} className="st-acronym-item">
+              {sulongLetters.map(({ letter, word }, index) => (
+                <Reveal key={word} variant="up" delay={80 + index * 75} className="st-acronym-item">
                   <span className="st-acronym-letter">{letter}</span>
                   <span className="st-acronym-word">{word}</span>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -146,7 +149,7 @@ export default function SulongTechClient() {
         <section className="st-who-section" aria-labelledby="who-are-we-title">
           <div className="section-container">
             <div className="st-who-grid">
-              <div className="st-who-logo-wrap">
+              <Reveal variant="scale" className="st-who-logo-wrap">
                 <Image
                   src="/SULONG TECH LOGO.svg"
                   alt="SULONG-TECH logo"
@@ -154,8 +157,8 @@ export default function SulongTechClient() {
                   height={1108}
                   className="st-who-logo"
                 />
-              </div>
-              <div>
+              </Reveal>
+              <Reveal variant="right" delay={100}>
                 <p className="st-eyebrow">{s.whoEyebrow}</p>
                 <h2 id="who-are-we-title" className="st-heading st-who-title">
                   SULONG-<span className="st-accent-green">TECH</span>
@@ -166,7 +169,7 @@ export default function SulongTechClient() {
                   </p>
                   <p className="st-body-text">{s.whoP2}</p>
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -178,28 +181,32 @@ export default function SulongTechClient() {
           aria-labelledby="our-purpose-title"
         >
           <div className="section-container">
-            <p className="st-eyebrow">{s.purposeEyebrow}</p>
-            <h2 id="our-purpose-title" className="st-heading st-section-heading">
+            <Reveal as="p" variant="up" className="st-eyebrow">
+              {s.purposeEyebrow}
+            </Reveal>
+            <Reveal as="h2" variant="mask" delay={60} id="our-purpose-title" className="st-heading st-section-heading">
               {s.purposeHeading}
-            </h2>
-            <p className="st-section-lead">{s.purposeLead}</p>
+            </Reveal>
+            <Reveal as="p" variant="up" delay={120} className="st-section-lead">
+              {s.purposeLead}
+            </Reveal>
 
             <div className="st-purpose-grid">
-              <article className="st-purpose-card">
+              <SpotlightCard reveal="left" delay={100} className="st-purpose-card">
                 <div className="st-purpose-card-header">
                   <BookOpen className="st-purpose-icon" strokeWidth={2} aria-hidden="true" />
                   <h3>{s.missionTitle}</h3>
                 </div>
                 <p className="st-body-text">{s.missionText}</p>
-              </article>
+              </SpotlightCard>
 
-              <article className="st-purpose-card">
+              <SpotlightCard reveal="right" delay={180} className="st-purpose-card">
                 <div className="st-purpose-card-header">
                   <Eye className="st-purpose-icon" strokeWidth={2} aria-hidden="true" />
                   <h3>{s.visionTitle}</h3>
                 </div>
                 <p className="st-body-text">{s.visionText}</p>
-              </article>
+              </SpotlightCard>
             </div>
           </div>
         </section>
@@ -207,23 +214,27 @@ export default function SulongTechClient() {
         {/* 5. Our Core Values */}
         <section className="st-values-section" aria-labelledby="core-values-title">
           <div className="section-container">
-            <p className="st-eyebrow st-eyebrow-lime">{s.valuesEyebrow}</p>
-            <h2 id="core-values-title" className="st-heading st-values-heading">
+            <Reveal as="p" variant="up" className="st-eyebrow st-eyebrow-lime">
+              {s.valuesEyebrow}
+            </Reveal>
+            <Reveal as="h2" variant="mask" delay={60} id="core-values-title" className="st-heading st-values-heading">
               {s.valuesHeading}
-            </h2>
-            <p className="st-values-lead">{s.valuesLead}</p>
+            </Reveal>
+            <Reveal as="p" variant="up" delay={120} className="st-values-lead">
+              {s.valuesLead}
+            </Reveal>
 
             <div className="st-values-grid">
               {s.values.map(({ title, description }, index) => {
                 const Icon = valueIcons[index];
                 return (
-                  <article key={index} className="st-value-card">
+                  <SpotlightCard key={index} reveal="up" delay={90 + index * 85} className="st-value-card">
                     <div className="st-value-icon-circle">
                       <Icon className="st-value-icon" strokeWidth={1.7} aria-hidden="true" />
                     </div>
                     <h3>{title}</h3>
                     <p>{description}</p>
-                  </article>
+                  </SpotlightCard>
                 );
               })}
             </div>
@@ -233,16 +244,20 @@ export default function SulongTechClient() {
         {/* 6. Our Team */}
         <section id="our-team" className="st-team-section" aria-labelledby="our-team-title">
           <div className="section-container">
-            <p className="st-eyebrow">{s.teamEyebrow}</p>
-            <h2 id="our-team-title" className="st-heading st-section-heading">
+            <Reveal as="p" variant="up" className="st-eyebrow">
+              {s.teamEyebrow}
+            </Reveal>
+            <Reveal as="h2" variant="mask" delay={60} id="our-team-title" className="st-heading st-section-heading">
               {s.teamHeadingLead}{" "}
               <span className="st-accent-green">{s.teamHeadingAccent}</span>
-            </h2>
-            <p className="st-section-lead">{s.teamLead}</p>
+            </Reveal>
+            <Reveal as="p" variant="up" delay={120} className="st-section-lead">
+              {s.teamLead}
+            </Reveal>
 
             <div className="st-team-grid">
-              {teamMembers.map((member) => (
-                <article key={member.name} className="st-team-card">
+              {teamMembers.map((member, index) => (
+                <SpotlightCard key={member.name} reveal="scale" delay={80 + index * 90} className="st-team-card">
                   <div className="st-team-photo-frame">
                     <Image
                       src="/team/team-card-bg.png"
@@ -264,14 +279,14 @@ export default function SulongTechClient() {
                     <h3 className="st-team-name">{member.name}</h3>
                     <p className="st-team-role">{member.role}</p>
                   </div>
-                </article>
+                </SpotlightCard>
               ))}
             </div>
 
-            <div className="st-team-divider">
+            <Reveal variant="up" delay={120} className="st-team-divider">
               <p className="st-team-quote-title">{s.teamQuoteTitle}</p>
               <p className="st-team-quote-sub">{s.teamQuoteSub}</p>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -279,16 +294,16 @@ export default function SulongTechClient() {
         <section className="st-initiative-section" aria-labelledby="turning-ideas-title">
           <div className="section-container">
             <div className="st-initiative-grid">
-              <div>
+              <Reveal variant="left">
                 <p className="st-eyebrow st-eyebrow-dark">{s.initiativeEyebrow}</p>
                 <h2 id="turning-ideas-title" className="st-heading st-initiative-title">
                   <span>{s.initiativeLine1}</span>
                   <span className="st-accent-green">{s.initiativeLine2}</span>
                 </h2>
                 <p className="st-initiative-lead">{s.initiativeLead}</p>
-              </div>
+              </Reveal>
 
-              <div className="st-initiative-card">
+              <Reveal variant="right" delay={130} className="st-initiative-card">
                 <div className="st-initiative-brand">
                   <Image src="/MAIN LOGO BATID BUKID.svg" alt="" width={432} height={450} />
                   <span className="st-initiative-wordmark">
@@ -299,7 +314,7 @@ export default function SulongTechClient() {
                 <p>{s.initiativeP1}</p>
                 <p>{s.initiativeP2}</p>
                 <p className="st-initiative-credit">{s.initiativeCredit}</p>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -307,13 +322,17 @@ export default function SulongTechClient() {
         {/* 8. Final CTA */}
         <section className="st-cta-section" aria-labelledby="next-step-title">
           <div className="section-container">
-            <p className="st-eyebrow">{s.ctaEyebrow}</p>
-            <h2 id="next-step-title" className="st-heading st-cta-title">
+            <Reveal as="p" variant="up" className="st-eyebrow">
+              {s.ctaEyebrow}
+            </Reveal>
+            <Reveal as="h2" variant="mask" delay={60} id="next-step-title" className="st-heading st-cta-title">
               <span>{s.ctaLine1}</span>
               <span className="st-accent-green">{s.ctaLine2}</span>
-            </h2>
-            <p className="st-cta-lead">{s.ctaLead}</p>
-            <div className="st-cta-bar">
+            </Reveal>
+            <Reveal as="p" variant="up" delay={120} className="st-cta-lead">
+              {s.ctaLead}
+            </Reveal>
+            <Reveal variant="up" delay={180} className="st-cta-bar">
               <span className="st-cta-note">
                 <strong>SULONG-TECH:</strong>
                 <em>{s.ctaNoteText}</em>
@@ -322,7 +341,7 @@ export default function SulongTechClient() {
                 {s.ctaButton}
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>
