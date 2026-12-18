@@ -8,23 +8,96 @@ import { Check, ChevronDown, Globe, Heart } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import type { Lang } from "../lib/translations";
 
+const SECTION_IDS = [
+  "home",
+  "community",
+  "what-we-do",
+  "who-we-serve",
+  "how-it-works",
+  "knowledge",
+] as const;
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("home");
+
   const pathname = usePathname();
   const { lang, setLang, t } = useLanguage();
   const langRef = useRef<HTMLDivElement>(null);
 
   const navItems = useMemo(
     () => [
-      { label: t.nav.home, href: "/" },
-      { label: t.nav.community, href: "/#community" },
-      { label: t.nav.howItWorks, href: "/#how-it-works" },
-      { label: t.nav.knowledge, href: "/#knowledge" },
-      { label: t.nav.about, href: "/sulong-tech" },
+      { label: t.nav.home, href: "/", key: "home" },
+      { label: t.nav.community, href: "/#community", key: "community" },
+      { label: t.nav.howItWorks, href: "/#how-it-works", key: "how-it-works" },
+      { label: t.nav.knowledge, href: "/#knowledge", key: "knowledge" },
+      { label: t.nav.about, href: "/sulong-tech", key: "about" },
     ],
     [t],
   );
+
+  const activeKey = useMemo(() => {
+    if (pathname === "/sulong-tech") return "about";
+    if (pathname !== "/") return "";
+    if (
+      activeSection === "community" ||
+      activeSection === "what-we-do" ||
+      activeSection === "who-we-serve"
+    ) {
+      return "community";
+    }
+    if (activeSection === "how-it-works") return "how-it-works";
+    if (activeSection === "knowledge") return "knowledge";
+    return "home";
+  }, [activeSection, pathname]);
+
+  // Subtle shadow state on scroll
+  useEffect(() => {
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        setScrolled(window.scrollY > 16);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  // Scroll-spy for active homepage nav link
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => Boolean(el),
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -50% 0px",
+        threshold: [0.05, 0.25, 0.5],
+      },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -52,7 +125,7 @@ export default function Header() {
   };
 
   return (
-    <header className="site-header">
+    <header className={scrolled ? "site-header scrolled" : "site-header"}>
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="BatidBukid home">
           <Image src="/MAIN LOGO BATID BUKID.svg" alt="" width={432} height={450} priority />
@@ -62,7 +135,7 @@ export default function Header() {
         </Link>
 
         <button
-          className="menu-button"
+          className={menuOpen ? "menu-button open" : "menu-button"}
           type="button"
           aria-label={menuOpen ? t.nav.closeNav : t.nav.openNav}
           aria-expanded={menuOpen}
@@ -78,14 +151,19 @@ export default function Header() {
           aria-label="Main navigation"
         >
           <div className="nav-links">
-            {navItems.map(({ label, href }) => {
-              const isActive = href === "/" ? pathname === "/" : pathname === href;
+            {navItems.map(({ label, href, key }) => {
+              const isActive = activeKey === key;
               return (
                 <Link
                   key={href}
                   href={href}
                   className={isActive ? "nav-active" : undefined}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={
+                    (href === "/" && pathname === "/" && key === "home" && activeSection === "home") ||
+                    (href === "/sulong-tech" && pathname === "/sulong-tech")
+                      ? "page"
+                      : undefined
+                  }
                   onClick={() => setMenuOpen(false)}
                 >
                   {label}

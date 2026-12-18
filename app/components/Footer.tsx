@@ -2,15 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUp } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
+import { Reveal } from "./MotionPrimitives";
 
 export default function Footer() {
   const { t } = useLanguage();
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer id="support" className="footer">
       <div className="section-container footer-grid">
-        <div className="footer-brand">
+        <Reveal variant="up" className="footer-brand">
           <Link className="footer-brand-lockup" href="/" aria-label="BatidBukid home">
             <Image src="/Footer Logo.png" alt="" width={41} height={42} />
             <span>
@@ -44,25 +50,36 @@ export default function Footer() {
               in
             </a>
           </div>
-        </div>
-        <div className="footer-links">
+        </Reveal>
+        <Reveal variant="up" delay={90} className="footer-links">
           <h3>{t.footer.exploreHeading}</h3>
           <Link href="/#community">{t.footer.community}</Link>
           <Link href="/#what-we-do">{t.footer.whatWeDo}</Link>
           <Link href="/#who-we-serve">{t.footer.whoWeServe}</Link>
           <Link href="/#how-it-works">{t.footer.howItWorks}</Link>
           <Link href="/#knowledge">{t.footer.knowledge}</Link>
-        </div>
-        <div className="footer-links">
+        </Reveal>
+        <Reveal variant="up" delay={160} className="footer-links">
           <h3>{t.footer.orgHeading}</h3>
           <Link href="/sulong-tech">{t.footer.aboutTeam}</Link>
           <Link href="/sulong-tech#our-purpose">{t.footer.missionVision}</Link>
           <Link href="/donate">{t.footer.donations}</Link>
-        </div>
+        </Reveal>
       </div>
       <div className="section-container footer-bottom">
         <p>{t.footer.copyright}</p>
-        <p>{t.footer.tagline}</p>
+        <div className="footer-bottom-meta">
+          <p>{t.footer.tagline}</p>
+          <button
+            type="button"
+            className="footer-top-btn"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+          >
+            <ArrowUp size={12} strokeWidth={2.4} aria-hidden="true" />
+            <span>Top</span>
+          </button>
+        </div>
       </div>
     </footer>
   );
